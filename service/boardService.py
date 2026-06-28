@@ -43,7 +43,7 @@ class BoardService:
         if row == 0:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail={"게시글 삭제에 실패하였습니다."}
+                detail="게시글 삭제에 실패하였습니다."
             );
         else:
             return True;
