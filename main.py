@@ -1,11 +1,17 @@
-from fastapi import FastAPI, HTTPException # fastapi 라는 패키지에서 FastAPI 라는 클래스를 가져옴
+from fastapi import FastAPI, HTTPException, Request, Response # fastapi 라는 패키지에서 FastAPI 라는 클래스를 가져옴
+from starlette.templating import Jinja2Templates
 
 from models.item import Item
 from routers.boardRouter import router as board_router
 
 app = FastAPI() # FastAPI 인스턴스 생성
-app.include_router(board_router) # 현재 routers쪽에 /board 라는 경로를 포함시킴
+app.include_router(board_router, prefix="/board") # 현재 routers쪽에 /board 라는 경로를 포함시킴
+template = Jinja2Templates(directory="templates")
 '''
+pip install jinja2
+- 웹 페이지를 동적으로 생성할 수 있게 도와주는 템플릿 엔진 
+현재 templeate 압축파일을 내려받아서 압축 해제 후 프로젝트 루트경로에 붙혀넣으세요 ~~ 
+
 / 경로
 - 웹 사이트에 가장 첫 페이지(메인페이지)를 뜻함 한마디로 루트경로 
 브라우저에서 naver.com을 치고 엔터하면 실제로 뒤에 슬래시가 생략된 naver.com/ 으로 접속하는것
@@ -26,8 +32,8 @@ app.include_router(board_router) # 현재 routers쪽에 /board 라는 경로를 
 - 서버에 있는 데이터를 삭제하는 요청을 할 때 사용 
 '''
 @app.get("/")
-async def home():
-    return {"message": "Hello World"}
+async def home(request: Request):
+    return template.TemplateResponse(request, "index.html");
 
 '''
 슬래시를 기준 삼아 뒤에 경로를 붙히면 페이지를 나누게 된다 

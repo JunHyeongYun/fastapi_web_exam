@@ -81,7 +81,7 @@ class BoardRepository:
     '''
     과제)
     서비스쪽하고 라우터쪽 구현해 주시면 됩니다 
-    글 등록할때 했던거 응용 하시면 됩니다 ~~ 
+    글 등록할때 했던거 응용 하시면 됩니다 ~~   이거 다했으면 카페에 퀴즈 풀고 계시면 됩니다 ~~ 
     '''
     async def upatedBoard(self, idx: int, board: BoardUpdate):
         query = text(

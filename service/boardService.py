@@ -2,7 +2,7 @@ from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from repository.boardRepository import BoardRepository
-from dto.boardDTO import BoardCreate
+from dto.boardDTO import BoardCreate, BoardUpdate
 
 class BoardService:
 
@@ -45,5 +45,16 @@ class BoardService:
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="게시글 삭제에 실패하였습니다."
             );
+        else:
+            return True;
+
+    # 게시글 수정
+    async def updateBoard(self, idx: int, board: BoardUpdate) -> bool:
+        row = await self.repository.upatedBoard(idx, board);
+        if row == 0:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail={"게시글 수정에 실패하였습니다."}
+            )
         else:
             return True;
